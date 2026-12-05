@@ -372,11 +372,14 @@ def draw_cloud_egg(cv):
     for px, py, pr in ((452, 318, 26), (566, 308, 24), (648, 402, 22)):
         cv.ellipse(px, py, pr, int(pr * 0.9),
                    grad_stops([(255, 255, 250), (250, 243, 226)]))
-    # golden toasted spots where the peaks caught the heat
-    for px, py, pr in ((430, 352, 22), (592, 342, 24), (500, 310, 20),
-                       (652, 442, 18)):
+    # golden toasted spots where the peaks caught the heat: two-tone,
+    # so they read as browned peaks rather than flat spots
+    for px, py, pr in ((430, 352, 24), (592, 342, 26), (500, 310, 22),
+                       (652, 442, 20)):
         cv.ellipse(px, py, pr, int(pr * 0.62),
-                   grad_stops([(238, 194, 120), (220, 172, 96)]))
+                   grad_stops([(228, 182, 106), (210, 160, 86)]))
+        cv.ellipse(px, py - 1, int(pr * 0.6), int(pr * 0.36),
+                   grad_stops([(242, 202, 128), (230, 184, 108)]))
     # paprika speckle across the cloud
     rnd = random.Random(SEED + 99)
     for _ in range(170):
